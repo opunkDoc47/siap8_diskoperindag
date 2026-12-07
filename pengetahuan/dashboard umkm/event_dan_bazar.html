@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bazar &amp; Event - Dashboard UMKM</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "tertiary": "#511f00",
+                        "on-secondary-container": "#476c5b",
+                        "on-primary-container": "#80bea6",
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#c3ecd7",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#b0f0d6",
+                        "on-secondary-fixed": "#002115",
+                        "on-primary-fixed": "#002117",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#743000",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary": "#003527",
+                        "outline-variant": "#bfc9c3",
+                        "primary-fixed-dim": "#95d3ba",
+                        "secondary-fixed-dim": "#a8cfbc",
+                        "secondary-fixed": "#c3ecd7",
+                        "error": "#ba1a1a",
+                        "outline": "#707974",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "on-surface-variant": "#404944",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#95d3ba",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#064e3b",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#ff975e",
+                        "surface": "#f8f9ff",
+                        "secondary": "#416656",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#294e3f",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "32px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+    <!-- SideNavBar -->
+    <nav
+        class="hidden md:flex flex-col p-md gap-sm bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container fixed left-0 top-0 h-full w-[280px] shadow-md z-20">
+        <div class="mb-lg">
+            <h1 class="font-headline-md text-headline-md text-on-primary">UD Lancar Jaya</h1>
+            <p class="font-label-md text-label-md text-on-primary/70 mt-1">SME Owner</p>
+        </div>
+        <div class="flex flex-col gap-2 flex-grow">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md text-label-md">Overview</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all"
+                href="#">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="font-label-md text-label-md">Produk Saya</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container font-bold scale-95 transition-transform"
+                href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event</span>
+                <span class="font-label-md text-label-md">Bazar &amp; Event</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all"
+                href="#">
+                <span class="material-symbols-outlined">school</span>
+                <span class="font-label-md text-label-md">Pelatihan</span>
+            </a>
+        </div>
+        <div class="mt-auto flex flex-col gap-2 border-t border-on-primary/20 pt-4">
+            <button
+                class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-3 rounded-lg hover:bg-secondary/90 transition-colors mb-4">
+                Tambah Produk
+            </button>
+            <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-primary/70 hover:text-on-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">help</span>
+                <span class="font-label-md text-label-md">Bantuan</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-primary/70 hover:text-on-primary transition-colors"
+                href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-label-md text-label-md">Keluar</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-full md:ml-[280px] overflow-hidden">
+        <!-- TopNavBar (Mobile mainly, but keeping structure for desktop alignment if needed) -->
+        <header
+            class="md:hidden bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center px-gutter py-xs w-full max-w-container-max mx-auto z-10 relative">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Dashboard
+                UMKM</h1>
+            <div class="flex items-center gap-4">
+                <button
+                    class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <img alt="UD Lancar Jaya Profile"
+                    class="w-8 h-8 rounded-full object-cover border border-outline-variant"
+                    data-alt="A small circular profile picture of a local business owner in a clean modern style, set against a solid light background to fit the deep forest green UI theme."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4J1vAZ7SuSquZrS9A5rDyiSZ_dpLkI-W4I8hVy1F9QmozpaNTr_C6ZeqTUg79rKFpPagjoMhIah-2mNjpbAYHG497Ue_Oy3UtZ00lIron4cW3rMPvQoQwROu9xjMYtPh5dUlZr73f884OoCTK8CGHtR0FgInG85EqDG1ovrNqTpUHbOD3-uQ2zhPRG5rmcN-HCUvYr7p2Dp8vq0vtCYOFRsUGX3efZyjgg5YClJsq1tayZIat1wdzkQ" />
+            </div>
+        </header>
+        <!-- Scrollable Content Canvas -->
+        <div class="flex-1 overflow-y-auto p-margin-mobile md:p-gutter bg-background">
+            <div class="max-w-container-max mx-auto flex flex-col lg:flex-row gap-gutter">
+                <!-- Left Column: Upcoming Events -->
+                <div class="flex-1 flex flex-col gap-md">
+                    <div class="flex justify-between items-end mb-2">
+                        <div>
+                            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                                Bazar Mendatang</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1">Peluang untuk memamerkan
+                                produk Anda.</p>
+                        </div>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                            <input
+                                class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-sm text-body-sm text-on-surface transition-all w-48 md:w-64"
+                                placeholder="Cari bazar..." type="text" />
+                        </div>
+                    </div>
+                    <!-- Bento Grid for Events -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-sm md:gap-md">
+                        <!-- Event Card 1 -->
+                        <div
+                            class="glass-card rounded-xl overflow-hidden flex flex-col group hover:shadow-lg transition-shadow">
+                            <div class="h-40 relative overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A vibrant outdoor market bazaar in Lombok Utara, Indonesia. Colorful vendor tents, people browsing local crafts and foods under a bright sunny sky. The mood is energetic and community-focused, fitting a modern corporate dashboard theme with a soft edge."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2508EJgqqFOoegoHIfuI4_n_gh44sVKcx5rJqGpvc2eRYYx25TQ156PRO4C3S_68DuLAfLa-Yz3CziQFdnSRXNWh04tNgH1K6gDpmpy9nu8KziaIS0py6uHY9bBYiEIRGyyEZXvbGD8Mp45JaiIMWpdKkihV-ZkR5gbbMVzxWRPO_UHZoy8T9i4S-dU83JUfULK_xrLwJFMhLa3s6m26c_wGmPEiAakrJalzc15GabxLQScmhTN-0MQ" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full font-label-sm text-label-sm text-primary shadow-sm">
+                                    15 Sep 2023
+                                </div>
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Festival Raya Lombok
+                                </h3>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-1">
+                                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                    <span class="font-body-sm text-body-sm">Alun-Alun Tanjung, Lombok Utara</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-4">
+                                    <span class="material-symbols-outlined text-[18px]">storefront</span>
+                                    <span class="font-body-sm text-body-sm">Kapasitas: 50 Stand</span>
+                                </div>
+                                <button
+                                    class="mt-auto w-full bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+                                    Daftar Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Event Card 2 -->
+                        <div
+                            class="glass-card rounded-xl overflow-hidden flex flex-col group hover:shadow-lg transition-shadow">
+                            <div class="h-40 relative overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="An indoor cultural exhibition hall featuring modern display booths. Warm, inviting lighting highlights local Indonesian artisan products. The setting feels professional yet welcoming, aligning with a sophisticated deep forest green UI aesthetic."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJBPYipiVlKkIBPaTu2Oa1A_d82pcJxzND-IisSpcdUrSJb0uEBp0lPbPNRsqe7SGp-jdr-SIWsHGx1iEER_yozX3vcni2nlYrVKnSDsjFcAdXDmvVb5qFN2RPIf7nJb3P0QhBLfRzLsueqwLGfukyQKPJZVW1M8nNzV3LsXsg02Usi5Aj4Dau1uZwNA9orkY8NJe614VyoDrMEdGGSkbsROk0BQl5OiSPdkR86K0zMhek-xy-nbSLwA" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full font-label-sm text-label-sm text-primary shadow-sm">
+                                    28 Sep 2023
+                                </div>
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Pameran UMKM Kreatif
+                                </h3>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-1">
+                                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                    <span class="font-body-sm text-body-sm">Gedung Serbaguna, Mataram</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-4">
+                                    <span class="material-symbols-outlined text-[18px]">storefront</span>
+                                    <span class="font-body-sm text-body-sm">Kapasitas: 100 Stand</span>
+                                </div>
+                                <button
+                                    class="mt-auto w-full bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+                                    Daftar Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Event Card 3 -->
+                        <div
+                            class="glass-card rounded-xl overflow-hidden flex flex-col group hover:shadow-lg transition-shadow">
+                            <div
+                                class="h-40 relative overflow-hidden bg-surface-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-outline-variant">image</span>
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full font-label-sm text-label-sm text-primary shadow-sm">
+                                    10 Okt 2023
+                                </div>
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Bazar Desa Wisata
+                                </h3>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-1">
+                                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                    <span class="font-body-sm text-body-sm">Desa Senaru, Lombok Utara</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-on-surface-variant mb-4">
+                                    <span class="material-symbols-outlined text-[18px]">storefront</span>
+                                    <span class="font-body-sm text-body-sm">Kapasitas: 30 Stand</span>
+                                </div>
+                                <button
+                                    class="mt-auto w-full bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+                                    Daftar Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column: Status & History -->
+                <div class="w-full lg:w-[350px] flex flex-col gap-md">
+                    <div class="glass-card rounded-xl p-6 flex flex-col h-full">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">
+                            Status Pendaftaran</h3>
+                        <div class="flex flex-col gap-4">
+                            <!-- Status Item: Pending -->
+                            <div class="flex gap-4 p-3 rounded-lg border border-outline-variant bg-surface-bright">
+                                <div class="w-12 h-12 rounded bg-surface-container flex-shrink-0 overflow-hidden">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="A close up abstract shot of colorful woven textiles from Indonesia, soft lighting, modern corporate aesthetic."
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi2ETr6jd79eyRV_KGwmB7dSgGWBoAJY01p0podHOskN1_TWcMS51EE7ZGHtYkXrUUj5H6ltRpDj9DbWSuGBpvYMO5H6Q0s29GGpnAReynZNUqd2pFILwMJw2dyBbtDOhr7cRibeDffsmqxTcjoRR5ZVWO-4QnU25BK4lI4fMWtOSdBOHe2wOkvHXrWQrTB2SQHpYvlEBVyVoCrWSiTbQpTDIND235IQEqziupDFO-3IG-VCFGkJfNCA" />
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-label-md text-label-md text-on-surface">Pasar Malam Senggigi</h4>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant mb-2">05 Sep 2023</p>
+                                    <span
+                                        class="inline-block px-2 py-1 rounded bg-[#fff8e1] text-[#795548] font-label-sm text-label-sm">Proses
+                                        Verifikasi</span>
+                                </div>
+                            </div>
+                            <!-- Status Item: Approved -->
+                            <div class="flex gap-4 p-3 rounded-lg border border-outline-variant bg-surface-bright">
+                                <div class="w-12 h-12 rounded bg-surface-container flex-shrink-0 overflow-hidden">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="A close up abstract shot of modern ceramic crafts on a wooden table, warm light, clean background."
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpU8_CnSN4tthOP6Na_CunOtYFUhwWyGsFesCsH_ojVTxk-I8cEgUgrmLj-RLQAP2M-qQ84dHyQxCFhQM0_C3s0f8OxE52MkLxopZ5A1A3lpIroxSAv50TI2z71wDnv6ISUlcAb6ONfy0baNo1HtdXPTUpzUFJnm4i5Npz2LUiKokHwhhgcK4J0IJrV60UYy6G6I4eDgnRKQSZ23NuS1MccpiNZmHZzCqdVE5e6Zo8gSlO-uaYdh_KDw" />
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-label-md text-label-md text-on-surface">Expo Kopi Sasak</h4>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant mb-2">20 Agu 2023</p>
+                                    <span
+                                        class="inline-block px-2 py-1 rounded bg-secondary-container text-primary font-label-sm text-label-sm">Disetujui</span>
+                                </div>
+                            </div>
+                            <!-- Status Item: Rejected -->
+                            <div class="flex gap-4 p-3 rounded-lg border border-outline-variant bg-surface-bright">
+                                <div
+                                    class="w-12 h-12 rounded bg-surface-container flex-shrink-0 overflow-hidden flex items-center justify-center bg-error-container/30">
+                                    <span class="material-symbols-outlined text-error">event_busy</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-label-md text-label-md text-on-surface">Pekan Raya Daerah</h4>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant mb-2">15 Jul 2023</p>
+                                    <span
+                                        class="inline-block px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">Ditolak
+                                        - Kuota Penuh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-6 w-full border border-outline text-on-surface-variant font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-container transition-colors">
+                            Lihat Semua Riwayat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

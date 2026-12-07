@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>UD Lancar Jaya - Pengelolaan Produk</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "tertiary": "#511f00",
+                        "on-secondary-container": "#476c5b",
+                        "on-primary-container": "#80bea6",
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#c3ecd7",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#b0f0d6",
+                        "on-secondary-fixed": "#002115",
+                        "on-primary-fixed": "#002117",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#743000",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary": "#003527",
+                        "outline-variant": "#bfc9c3",
+                        "primary-fixed-dim": "#95d3ba",
+                        "secondary-fixed-dim": "#a8cfbc",
+                        "secondary-fixed": "#c3ecd7",
+                        "error": "#ba1a1a",
+                        "outline": "#707974",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "on-surface-variant": "#404944",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "inverse-primary": "#95d3ba",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#064e3b",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#ff975e",
+                        "surface": "#f8f9ff",
+                        "secondary": "#416656",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#294e3f",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "32px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "body-lg": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "label-md": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "headline-lg": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "headline-md": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "body-md": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "label-sm": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "headline-lg-mobile": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "body-sm": [
+                            "Plus Jakarta Sans"
+                        ]
+                    },
+                    "fontSize": {
+                        "headline-sm": [
+                            "20px",
+                            {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-lg": [
+                            "18px",
+                            {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-md": [
+                            "14px",
+                            {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "headline-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-sm": [
+                            "12px",
+                            {
+                                "lineHeight": "14px",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "headline-lg-mobile": [
+                            "26px",
+                            {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "body-sm": [
+                            "14px",
+                            {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Ambient shadow for level 1 cards */
+        .shadow-ambient-l1 {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex flex-col md:flex-row">
+    <!-- SideNavBar (Desktop) -->
+    <nav
+        class="hidden md:flex flex-col bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container h-full w-[280px] p-md gap-sm shadow-md z-20 shrink-0 relative">
+        <!-- Header -->
+        <div class="mb-xl flex flex-col items-center text-center">
+            <div
+                class="w-20 h-20 rounded-full bg-surface mb-sm flex items-center justify-center overflow-hidden border-2 border-primary-fixed">
+                <span class="material-symbols-outlined text-primary text-4xl" data-weight="fill">storefront</span>
+            </div>
+            <h1 class="font-headline-md text-headline-md text-on-primary mb-1">UD Lancar Jaya</h1>
+            <p class="font-label-md text-label-md text-primary-fixed-dim">SME Owner</p>
+        </div>
+        <!-- CTA Button -->
+        <button
+            class="bg-secondary text-on-secondary rounded-lg py-3 px-4 font-label-md text-label-md w-full mb-md flex items-center justify-center gap-2 hover:bg-secondary/90 transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Tambah Produk
+        </button>
+        <!-- Navigation Links -->
+        <div class="flex flex-col gap-2 flex-grow overflow-y-auto pr-2 custom-scrollbar">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all font-label-md text-label-md"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Overview
+            </a>
+            <!-- Active Tab: Produk Saya -->
+            <a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold font-label-md text-label-md scale-[0.98] transition-transform"
+                href="#">
+                <span class="material-symbols-outlined text-[20px] icon-fill">inventory_2</span>
+                Produk Saya
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all font-label-md text-label-md"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">event</span>
+                Bazar &amp; Event
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all font-label-md text-label-md"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">school</span>
+                Pelatihan
+            </a>
+        </div>
+        <!-- Footer Links -->
+        <div class="mt-auto pt-md border-t border-on-primary/20 flex flex-col gap-2">
+            <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all font-label-md text-label-md"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">help</span>
+                Bantuan
+            </a>
+            <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-on-primary/10 transition-all font-label-md text-label-md"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">logout</span>
+                Keluar
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0 h-full">
+        <!-- TopNavBar -->
+        <header
+            class="flex justify-between items-center px-gutter py-xs w-full max-w-container-max mx-auto bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shrink-0 z-10">
+            <!-- Mobile Menu Trigger & Branding -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="md:hidden p-2 text-on-surface-variant rounded-full hover:bg-surface-container-low transition-colors">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div
+                    class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary md:hidden">
+                    Dashboard UMKM
+                </div>
+                <!-- Search Bar (Left aligned per JSON) -->
+                <div class="hidden md:flex relative group">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-sm text-body-sm w-64 transition-all"
+                        placeholder="Cari produk, event..." type="text" />
+                </div>
+            </div>
+            <!-- Trailing Actions & Profile -->
+            <div class="flex items-center gap-2">
+                <button
+                    class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors rounded-full relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-surface"></span>
+                </button>
+                <button
+                    class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors rounded-full">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <div class="h-8 w-px bg-outline-variant mx-2 hidden sm:block"></div>
+                <div
+                    class="flex items-center gap-3 cursor-pointer p-1 rounded-full hover:bg-surface-container-low transition-colors pl-2">
+                    <div class="hidden sm:flex flex-col items-end">
+                        <span class="font-label-md text-label-md text-on-surface">UD Lancar Jaya</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Owner</span>
+                    </div>
+                    <div
+                        class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+                        <span class="material-symbols-outlined text-[20px]">store</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Page Canvas -->
+        <main class="flex-1 overflow-y-auto p-margin-mobile md:p-gutter bg-background custom-scrollbar relative">
+            <div class="max-w-container-max mx-auto h-full flex flex-col">
+                <!-- Page Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-gutter gap-4 shrink-0">
+                    <div>
+                        <h2
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">
+                            Pengelolaan Produk</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Kelola inventaris dan katalog
+                            produk usaha Anda.</p>
+                    </div>
+                    <button
+                        class="md:hidden bg-secondary text-on-secondary rounded-lg py-2 px-4 font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Tambah Produk
+                    </button>
+                </div>
+                <!-- Filters & Search Toolbar -->
+                <div
+                    class="bg-surface-container-lowest rounded-xl p-4 shadow-ambient-l1 mb-gutter flex flex-col md:flex-row gap-4 justify-between items-center shrink-0 border border-outline-variant/30">
+                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                        <!-- Search (Mobile visible, duplicating desktop nav search for convenience context) -->
+                        <div class="relative w-full sm:w-64 md:hidden">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                            <input
+                                class="w-full pl-10 pr-4 py-2 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-sm text-body-sm"
+                                placeholder="Cari nama produk..." type="text" />
+                        </div>
+                        <!-- Category Filter -->
+                        <div class="relative min-w-[160px] w-full sm:w-auto">
+                            <select
+                                class="w-full appearance-none pl-4 pr-10 py-2 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
+                                <option value="all">Semua Kategori</option>
+                                <option value="makanan">Makanan Kering</option>
+                                <option value="minuman">Minuman Herbal</option>
+                                <option value="kerajinan">Kerajinan Tangan</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">arrow_drop_down</span>
+                        </div>
+                        <!-- Status Filter -->
+                        <div class="relative min-w-[140px] w-full sm:w-auto">
+                            <select
+                                class="w-full appearance-none pl-4 pr-10 py-2 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-sm text-body-sm text-on-surface-variant cursor-pointer">
+                                <option value="all">Status: Semua</option>
+                                <option value="verified">Terverifikasi</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">arrow_drop_down</span>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm w-full md:w-auto justify-end">
+                        <span class="material-symbols-outlined text-[18px]">sort</span>
+                        <span>Urutkan: <strong>Terbaru</strong></span>
+                    </div>
+                </div>
+                <!-- Product Grid (Bento-inspired asymmetrical feeling through card content variations) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-md pb-xl">
+                    <!-- Product Card 1 -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-ambient-l1 border border-outline-variant/30 group hover:shadow-md transition-shadow flex flex-col h-full">
+                        <div class="relative h-48 bg-surface-container-low w-full overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A beautifully lit, high-quality product photo of traditional Indonesian woven bamboo baskets (kerajinan bambu) stacked neatly. The background is a clean, neutral soft white to emphasize the natural wood textures. Bright, professional studio lighting with soft shadows. Modern e-commerce photography aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLG-D5_pM_jo8N85J9ICRYmGTQHL-VKt7_q-lfT2dboX8UXWThrPbnDXEuj94e5T6x-15x8_fCF_oCed3wsWfjSTIeKs1vXhBA5LymBi_F2Z5Fb_RGG1d7VvuYzAbyniIdki-7yqvbfOFlYPO2sC5LHRK0p0MTAleacNJJMdPN2-r30utMeaLXnFAhk28Lsy7uzRRapf-UMxg4lQNIlIPfRmKvD9cJCCc3FtdGfXrOpVgIL7KmEhBZiw" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-md font-label-sm text-label-sm inline-flex items-center gap-1 shadow-sm border border-secondary-container">
+                                    <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Terverifikasi
+                                </span>
+                            </div>
+                            <!-- Quick Actions Overlay (Appears on hover) -->
+                            <div
+                                class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0">
+                                <button
+                                    class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary shadow flex items-center justify-center hover:bg-surface-container-low transition-colors"
+                                    title="Edit">
+                                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full bg-surface-container-lowest text-error shadow flex items-center justify-center hover:bg-error-container hover:text-on-error-container transition-colors"
+                                    title="Hapus">
+                                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="font-label-sm text-label-sm text-outline mb-1">Kerajinan Tangan</div>
+                            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 line-clamp-2">Keranjang
+                                Bambu Serbaguna Set (3 pcs)</h3>
+                            <div class="mt-auto">
+                                <div class="flex items-end justify-between mb-3">
+                                    <div class="font-headline-md text-headline-md text-primary">Rp 125.000</div>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 justify-between pt-3 border-t border-outline-variant/30">
+                                    <div
+                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+                                        <span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                                        Stok: 45
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-1.5 text-secondary font-label-sm text-label-sm bg-secondary-container/30 px-2 py-0.5 rounded">
+                                        <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                        Laris
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-ambient-l1 border border-outline-variant/30 group hover:shadow-md transition-shadow flex flex-col h-full">
+                        <div class="relative h-48 bg-surface-container-low w-full overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A stylish product photograph of packaging for traditional Indonesian herbal tea (jamu). The box is kraft paper with elegant deep green typography and modern illustration. Placed on a minimalist white stone surface with dried tea leaves scattered artfully around. Bright natural lighting, soft shadows, premium aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZE_34Bx-wiIQmOsIu1HolXTF66wSylB7mhTeoWbD3tIgmY7O2cE8exK__C32Utp6tUaV9gaNc0rB0Z59BAdsKOAE3jL16wwvtl7w0_XRdXtHEQuQC9meYqvO40XGxnRqn0YbAhhpUJN9mb1NbR53N3jHDXZBG51A96UCecoDEesnsP4t1Rc1rLNp1vBtfG51G9qANI2C3TyJVZ-owi24aFI93SBc8RM4oPAG_Lr6TjSouhcOT0PXPVg" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="bg-surface-variant text-on-surface-variant px-2.5 py-1 rounded-md font-label-sm text-label-sm inline-flex items-center gap-1 shadow-sm border border-outline-variant">
+                                    <span class="material-symbols-outlined text-[14px]">edit_document</span>
+                                    Draft
+                                </span>
+                            </div>
+                            <!-- Quick Actions Overlay (Appears on hover) -->
+                            <div
+                                class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0">
+                                <button
+                                    class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary shadow flex items-center justify-center hover:bg-surface-container-low transition-colors"
+                                    title="Edit">
+                                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full bg-surface-container-lowest text-error shadow flex items-center justify-center hover:bg-error-container hover:text-on-error-container transition-colors"
+                                    title="Hapus">
+                                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="font-label-sm text-label-sm text-outline mb-1">Minuman Herbal</div>
+                            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 line-clamp-2">Teh Rempah
+                                Jahe Merah Premium Box 200g</h3>
+                            <div class="mt-auto">
+                                <div class="flex items-end justify-between mb-3">
+                                    <div class="font-headline-md text-headline-md text-primary">Rp 45.000</div>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 justify-between pt-3 border-t border-outline-variant/30">
+                                    <div
+                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+                                        <span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                                        Stok: 0 (Set)
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-1.5 text-error font-label-sm text-label-sm bg-error-container/30 px-2 py-0.5 rounded">
+                                        <span class="material-symbols-outlined text-[14px]">warning</span>
+                                        Kosong
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add New Card (Empty State pattern integrated into grid) -->
+                    <button
+                        class="bg-surface-container-low border-2 border-dashed border-primary-fixed-dim rounded-xl shadow-ambient-l1 flex flex-col items-center justify-center p-6 h-full min-h-[320px] hover:bg-secondary-container/20 hover:border-secondary transition-colors group">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-container-lowest flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-sm border border-outline-variant/50 text-secondary">
+                            <span class="material-symbols-outlined text-[32px]">add</span>
+                        </div>
+                        <div class="font-headline-sm text-headline-sm text-on-surface mb-1">Tambah Produk Baru</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant text-center max-w-[200px]">Mulai
+                            jual produk baru dari UMKM Anda ke pasar digital.</div>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

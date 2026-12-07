@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAP UMKM KLU - Dashboard Media Promosi UMKM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0b3d24;
+    --green-800:#0f4a2c;
+    --green-700:#146b3a;
+    --green-600:#1a8a4a;
+    --green-500:#22a656;
+    --green-light:#e8f7ee;
+    --blue:#2f6fed;
+    --purple:#7b3fe4;
+    --orange:#f5860a;
+    --teal:#0e9c9c;
+    --ink:#16241c;
+    --muted:#6b7a72;
+    --border:#e6ece8;
+    --bg:#f5f7f5;
+    --white:#ffffff;
+    --star:#f5a623;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+  .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh;}
+
+  /* SIDEBAR */
+  .sidebar{background:linear-gradient(180deg,var(--green-800),var(--green-900));color:#fff;padding:20px 16px;display:flex;flex-direction:column;}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px;}
+  .brand img.crest{width:64px;height:78px;object-fit:contain;margin-bottom:10px;}
+  .crest-fallback{width:64px;height:78px;border-radius:6px;background:#8b1a1a;border:2px solid #f0c419;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;margin-bottom:10px;}
+  .brand .name{font-weight:800;font-size:15px;letter-spacing:.3px;line-height:1.2;}
+  .brand .sub{font-size:11px;opacity:.85;line-height:1.3;margin-top:2px;}
+
+  .nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:#dfeee5;transition:.15s;}
+  .nav a:hover{background:rgba(255,255,255,.08);}
+  .nav a.active{background:var(--green-light);color:var(--green-800);font-weight:700;}
+  .nav .icon{width:18px;height:18px;flex-shrink:0;}
+
+  .promo-card{margin-top:16px;border-radius:14px;overflow:hidden;position:relative;height:150px;background:linear-gradient(180deg, rgba(11,61,36,0) 0%, rgba(11,61,36,.85) 100%), url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400') center/cover;}
+  .promo-card .txt{position:absolute;top:10px;left:12px;right:12px;font-size:12px;font-weight:700;line-height:1.35;}
+  .promo-card .tag{position:absolute;bottom:10px;left:12px;font-family:cursive;font-size:16px;font-style:italic;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+
+  /* MAIN */
+  .main{padding:22px 26px 0;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:12px;}
+  .title-block h1{margin:0;font-size:26px;font-weight:800;background:linear-gradient(90deg,#1a8a4a,#2f6fed);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px;}
+  .title-block h2{margin:4px 0 0;font-size:20px;font-weight:700;color:var(--ink);}
+  .title-block p{margin:2px 0 0;font-size:13px;color:var(--muted);font-style:italic;}
+
+  .top-actions{display:flex;align-items:center;gap:14px;}
+  .search-box{display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 14px;min-width:260px;gap:8px;color:var(--muted);font-size:13px;}
+  .icon-btn{position:relative;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+  .badge{position:absolute;top:-4px;right:-4px;background:#e53935;color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .profile{display:flex;align-items:center;gap:8px;}
+  .profile img{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+  .profile .name{font-size:13px;font-weight:700;}
+  .profile .role{font-size:11px;color:var(--muted);}
+
+  /* stat cards */
+  .stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px;}
+  .stat-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;}
+  .stat-top{display:flex;align-items:center;gap:10px;}
+  .stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .stat-label{font-size:12.5px;font-weight:600;color:var(--ink);}
+  .stat-value{font-size:24px;font-weight:800;}
+  .stat-sub{font-size:11.5px;color:var(--muted);}
+  .stat-link{font-size:12px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:4px;}
+
+  .bg-blue{background:var(--blue);} .bg-green{background:var(--green-600);}
+  .bg-purple{background:var(--purple);} .bg-orange{background:var(--orange);} .bg-teal{background:var(--teal);}
+
+  /* two column layout */
+  .content-grid{display:grid;grid-template-columns:1fr 1.55fr;gap:16px;margin-top:16px;}
+  .panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .panel-head h3{margin:0;font-size:14px;font-weight:800;letter-spacing:.3px;}
+  .panel-head .link{font-size:12px;color:var(--blue);font-weight:600;}
+
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .mini-stat{border:1px solid var(--border);border-radius:10px;padding:10px;}
+  .mini-stat .ic{font-size:16px;margin-bottom:6px;}
+  .mini-stat .val{font-size:18px;font-weight:800;}
+  .mini-stat .lbl{font-size:10.5px;color:var(--muted);margin-bottom:2px;}
+  .mini-stat .sub{font-size:10px;color:var(--muted);}
+  .source-note{font-size:10.5px;color:var(--muted);margin-top:10px;}
+
+  .cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;}
+  .cat-item{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .cat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;}
+  .cat-item span{font-size:11px;font-weight:600;text-align:center;}
+
+  /* events */
+  .event-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .event-item:last-child{border-bottom:none;}
+  .date-box{background:var(--green-light);border-radius:8px;padding:6px 10px;text-align:center;min-width:48px;height:fit-content;}
+  .date-box .d{font-size:16px;font-weight:800;color:var(--green-700);line-height:1;}
+  .date-box .m{font-size:10px;font-weight:700;color:var(--green-700);}
+  .event-info .t{font-size:13px;font-weight:700;}
+  .event-info .l{font-size:11.5px;color:var(--muted);}
+  .event-status{margin-left:auto;font-size:10.5px;color:var(--orange);font-weight:700;background:#fff4e5;padding:3px 8px;border-radius:6px;height:fit-content;align-self:center;}
+  .see-all{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:var(--blue);font-weight:600;}
+
+  /* products */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .prod-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative;}
+  .prod-card img{width:100%;height:110px;object-fit:cover;display:block;}
+  .prod-tag{position:absolute;top:8px;left:8px;background:var(--green-600);color:#fff;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;}
+  .prod-body{padding:10px;}
+  .prod-body .n{font-size:12.5px;font-weight:700;}
+  .prod-body .c{font-size:10.5px;color:var(--muted);margin-bottom:4px;}
+  .prod-body .p{font-size:12.5px;font-weight:800;color:var(--ink);}
+  .prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted);}
+  .prod-foot .rating{color:var(--star);font-weight:700;}
+  .prod-foot .acts{display:flex;gap:6px;}
+  .prod-foot .acts span{width:22px;height:22px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:11px;}
+
+  .access-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:4px;}
+  .access-item{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .access-icon{width:44px;height:44px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--green-700);}
+  .access-item span{font-size:10.5px;font-weight:600;text-align:center;}
+
+  /* bottom banner row */
+  .banner-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:14px;margin-top:16px;}
+  .hero-banner{background:linear-gradient(180deg, rgba(11,61,36,.15), rgba(11,61,36,.85)), url('https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800') center/cover;border-radius:16px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;position:relative;}
+  .hero-banner h3{margin:0 0 6px;font-size:20px;font-weight:800;max-width:260px;}
+  .hero-banner p{margin:0 0 14px;font-size:12px;opacity:.9;max-width:260px;}
+  .hero-banner .btn{background:var(--green-600);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:12.5px;font-weight:700;width:fit-content;cursor:pointer;}
+  .dots{position:absolute;bottom:10px;right:16px;display:flex;gap:5px;}
+  .dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);}
+  .dots span.on{background:#fff;}
+
+  .mini-panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:220px;}
+  .mini-panel .ic{width:38px;height:38px;border-radius:10px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px;}
+  .mini-panel h4{margin:0 0 6px;font-size:14px;font-weight:800;}
+  .mini-panel p{margin:0;font-size:12px;color:var(--muted);flex:1;}
+  .mini-panel .btn{margin-top:12px;border:1px solid var(--green-600);color:var(--green-700);background:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;text-align:center;}
+  .mini-panel .btn.link-only{border:none;color:var(--blue);padding:0;text-align:left;}
+  .social-icons{display:flex;gap:8px;margin-bottom:12px;}
+  .social-icons span{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;}
+
+  .footer-quote{margin-top:26px;background:linear-gradient(90deg,var(--green-800),var(--green-700));color:#fff;text-align:center;font-size:12.5px;font-style:italic;padding:14px;}
+
+  @media(max-width:1100px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{display:none;}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .content-grid{grid-template-columns:1fr;}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .banner-row{grid-template-columns:1fr 1fr;}
+    .cat-grid,.access-grid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="crest-fallback">LOMBOK<br>UTARA</div>
+      <div class="name">DISKOPERINDAG</div>
+      <div class="sub">KABUPATEN<br>LOMBOK UTARA</div>
+    </div>
+    <nav class="nav">
+      <a class="active" href="#">🏠 Beranda</a>
+      <a href="#">👤 Data UMKM</a>
+      <a href="#">🛍️ Produk Unggulan</a>
+      <a href="#">📖 Katalog Digital</a>
+      <a href="#">📣 Media Promosi</a>
+      <a href="#">🛒 Marketplace</a>
+      <a href="#">🤝 Akses Pasar &amp; Mitra</a>
+      <a href="#">📅 Event &amp; Bazar</a>
+      <a href="#">🎓 Pelatihan</a>
+      <a href="#">📊 Statistik</a>
+      <a href="#">📄 Laporan</a>
+      <a href="#">⚙️ Pengaturan</a>
+    </nav>
+    <div class="promo-card">
+      <div class="txt">Dukung Produk Lokal<br>Lombok Utara</div>
+      <div class="txt" style="top:52px;font-size:10.5px;font-weight:500;">Bangga Buatan KLU</div>
+      <div class="tag">Beli Lokal<br>Beli KLU</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="title-block">
+        <h1>SIAP UMKM KLU</h1>
+        <h2>Dashboard Media Promosi UMKM</h2>
+        <p>Bersama UMKM, Naik Kelas – Tembus Pasar Lebih Luas</p>
+      </div>
+      <div class="top-actions">
+        <div class="search-box">🔍 Cari produk, UMKM, kategori...</div>
+        <div class="icon-btn">🔔<span class="badge">3</span></div>
+        <div class="icon-btn">💬</div>
+        <div class="profile">
+          <img src="https://i.pravatar.cc/72?img=13" alt="Admin">
+          <div>
+            <div class="name">Admin Diskoperindag</div>
+            <div class="role">Administrator</div>
+          </div>
+          <span>▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon bg-blue">👥</div><div class="stat-label">Total UMKM</div></div>
+        <div class="stat-value">23.948</div>
+        <div class="stat-sub">Data Terverifikasi</div>
+        <div class="stat-link">Lihat Detail →</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon bg-green">🛍️</div><div class="stat-label">Produk Terdaftar</div></div>
+        <div class="stat-value">12.685</div>
+        <div class="stat-sub">Produk Unggulan</div>
+        <div class="stat-link">Lihat Detail →</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon bg-purple">📣</div><div class="stat-label">Media Promosi Aktif</div></div>
+        <div class="stat-value">18</div>
+        <div class="stat-sub">Platform Aktif</div>
+        <div class="stat-link">Lihat Detail →</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon bg-orange">🛒</div><div class="stat-label">Transaksi Tercatat</div></div>
+        <div class="stat-value">Rp 8,45 M</div>
+        <div class="stat-sub">Total Transaksi</div>
+        <div class="stat-link">Lihat Detail →</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon bg-teal">🧑‍🤝‍🧑</div><div class="stat-label">Mitra &amp; Pasar</div></div>
+        <div class="stat-value">56</div>
+        <div class="stat-sub">Mitra Aktif</div>
+        <div class="stat-link">Lihat Detail →</div>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="content-grid">
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+        <div class="panel">
+          <div class="panel-head"><h3>STATISTIK UMKM</h3></div>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="ic">📱</div><div class="lbl">Memiliki Media Sosial</div><div class="val">2,51%</div><div class="sub">601 UMKM</div></div>
+            <div class="mini-stat"><div class="ic">🛒</div><div class="lbl">Aktif Marketplace</div><div class="val">3,13%</div><div class="sub">749 UMKM</div></div>
+            <div class="mini-stat"><div class="ic">📖</div><div class="lbl">Memiliki Katalog Digital</div><div class="val">0,63%</div><div class="sub">151 UMKM</div></div>
+            <div class="mini-stat"><div class="ic">🌐</div><div class="lbl">Memiliki Website</div><div class="val">8,69%</div><div class="sub">2.080 UMKM</div></div>
+            <div class="mini-stat"><div class="ic">🏅</div><div class="lbl">Produk Bersertifikat</div><div class="val">105</div><div class="sub">Halal, PIRT, BPOM, HKI</div></div>
+            <div class="mini-stat"><div class="ic">🎓</div><div class="lbl">UMKM Ikut Pelatihan</div><div class="val">140</div><div class="sub">Digital Marketing</div></div>
+          </div>
+          <div class="source-note">Sumber: Pendataan Internal Diskoperindag KLU Tahun 2025</div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-head"><h3>KALENDER EVENT &amp; PROMOSI</h3><span class="link">Lihat Kalendar</span></div>
+          <div class="event-item">
+            <div class="date-box"><div class="d">20</div><div class="m">JUL</div></div>
+            <div class="event-info"><div class="t">Pasar Lelang Produk Unggulan NTB</div><div class="l">Mataram, NTB</div></div>
+            <div class="event-status">Akan Datang</div>
+          </div>
+          <div class="event-item">
+            <div class="date-box"><div class="d">15</div><div class="m">AGS</div></div>
+            <div class="event-info"><div class="t">Bazar UMKM Lombok Utara</div><div class="l">Taman Kota Tanjung</div></div>
+            <div class="event-status">Akan Datang</div>
+          </div>
+          <div class="event-item">
+            <div class="date-box"><div class="d">05</div><div class="m">SEP</div></div>
+            <div class="event-info"><div class="t">Festival Kopi &amp; Kuliner KLU</div><div class="l">Pemenang, Lombok Utara</div></div>
+            <div class="event-status">Akan Datang</div>
+          </div>
+          <a class="see-all" href="#">Lihat Semua Event</a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="panel">
+          <div class="panel-head"><h3>KATEGORI PRODUK</h3><span class="link">Lihat Semua</span></div>
+          <div class="cat-grid">
+            <div class="cat-item"><div class="cat-icon" style="background:var(--orange);">🍴</div><span>Kuliner</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:var(--teal);">🏺</div><span>Kerajinan</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:var(--purple);">🧵</div><span>Tenun</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:var(--blue);">🐟</div><span>Perikanan</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:var(--green-600);">🌿</div><span>Pertanian</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:#e6417a;">🦪</div><span>Mutiara</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:#f0a300;">🌴</div><span>Pariwisata</span></div>
+            <div class="cat-item"><div class="cat-icon" style="background:#9aa5ab;">⚏</div><span>Lainnya</span></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-head"><h3>PRODUK UNGGULAN</h3><span class="link">Lihat Semua</span></div>
+          <div class="prod-grid">
+            <div class="prod-card">
+              <span class="prod-tag">Unggulan</span>
+              <img src="https://images.unsplash.com/photo-1524350876685-274059332603?w=300" alt="Kopi Lombok Utara">
+              <div class="prod-body">
+                <div class="n">Kopi Lombok Utara</div>
+                <div class="c">Kuliner</div>
+                <div class="p">Rp 75.000</div>
+                <div class="prod-foot"><span class="rating">★ 4.8</span><span class="acts"><span>💬</span><span>🛒</span></span></div>
+                <div class="prod-foot" style="margin-top:2px;"><span>📍 Gangga</span></div>
+              </div>
+            </div>
+            <div class="prod-card">
+              <span class="prod-tag">Unggulan</span>
+              <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=300" alt="Tenun Bayan">
+              <div class="prod-body">
+                <div class="n">Tenun Bayan</div>
+                <div class="c">Kerajinan</div>
+                <div class="p">Rp 250.000</div>
+                <div class="prod-foot"><span class="rating">★ 4.9</span><span class="acts"><span>💬</span><span>🛒</span></span></div>
+                <div class="prod-foot" style="margin-top:2px;"><span>📍 Bayan</span></div>
+              </div>
+            </div>
+            <div class="prod-card">
+              <span class="prod-tag">Unggulan</span>
+              <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=300" alt="Madu Hutan KLU">
+              <div class="prod-body">
+                <div class="n">Madu Hutan KLU</div>
+                <div class="c">Kuliner</div>
+                <div class="p">Rp 20.000</div>
+                <div class="prod-foot"><span class="rating">★ 4.7</span><span class="acts"><span>💬</span><span>🛒</span></span></div>
+                <div class="prod-foot" style="margin-top:2px;"><span>📍 Kayangan</span></div>
+              </div>
+            </div>
+            <div class="prod-card">
+              <span class="prod-tag">Unggulan</span>
+              <img src="https://images.unsplash.com/photo-1618403088890-3d9ff6f4c8b1?w=300" alt="Mutiara Lombok">
+              <div class="prod-body">
+                <div class="n">Mutiara Lombok</div>
+                <div class="c">Perhiasan</div>
+                <div class="p">Rp 350.000</div>
+                <div class="prod-foot"><span class="rating">★ 4.9</span><span class="acts"><span>💬</span><span>🛒</span></span></div>
+                <div class="prod-foot" style="margin-top:2px;"><span>📍 Pemenang</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-head"><h3>AKSES PASAR &amp; MITRA</h3><span class="link">Lihat Semua</span></div>
+          <div class="access-grid">
+            <div class="access-item"><div class="access-icon">🏨</div><span>Hotel</span></div>
+            <div class="access-item"><div class="access-icon">🍽️</div><span>Restoran</span></div>
+            <div class="access-item"><div class="access-icon">🛒</div><span>Retail Modern</span></div>
+            <div class="access-item"><div class="access-icon">🛍️</div><span>Marketplace</span></div>
+            <div class="access-item"><div class="access-icon">🏦</div><span>Perbankan</span></div>
+            <div class="access-item"><div class="access-icon">👥</div><span>BUMN/BUMD</span></div>
+            <div class="access-item"><div class="access-icon">👥</div><span>Komunitas</span></div>
+            <div class="access-item"><div class="access-icon">🎓</div><span>Perguruan Tinggi</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM BANNER ROW -->
+    <section class="banner-row">
+      <div class="hero-banner">
+        <h3>Dukung &amp; Belanja Produk UMKM Lombok Utara</h3>
+        <p>Belanja Produk Lokal, Ekonomi Kuat, KLU Hebat!</p>
+        <button class="btn">Lihat Produk</button>
+        <div class="dots"><span class="on"></span><span></span><span></span></div>
+      </div>
+      <div class="mini-panel">
+        <div class="ic">📘</div>
+        <h4>Katalog Digital</h4>
+        <p>Temukan ribuan produk UMKM dalam satu katalog digital</p>
+        <a class="btn link-only" href="#">Lihat Katalog</a>
+      </div>
+      <div class="mini-panel">
+        <div class="ic">🛒</div>
+        <h4>Marketplace UMKM</h4>
+        <p>Belanja mudah produk UMKM langsung dari pelaku usaha</p>
+        <a class="btn link-only" href="#">Kunjungi Marketplace</a>
+      </div>
+      <div class="mini-panel">
+        <div class="social-icons">
+          <span style="background:#3b5998;">f</span>
+          <span style="background:radial-gradient(circle at 30% 30%,#f9ce34,#ee2a7b,#6228d7);">📷</span>
+          <span style="background:#000;">♪</span>
+        </div>
+        <h4>Promosi Media Sosial</h4>
+        <p>Ikuti akun resmi kami dapatkan promo &amp; info terbaru</p>
+        <a class="btn link-only" href="#">Follow Sekarang</a>
+      </div>
+      <div class="mini-panel">
+        <div class="ic">🎧</div>
+        <h4>Hubungi Kami</h4>
+        <p>Butuh informasi atau bantuan? Tim kami siap melayani</p>
+        <a class="btn link-only" href="#">Chat Sekarang</a>
+      </div>
+    </section>
+
+    <div class="footer-quote">
+      "Akses pasar yang luas adalah kunci pertumbuhan UMKM yang berdaya saing dan berkelanjutan." — Diskoperindag Kabupaten Lombok Utara
+    </div>
+  </main>
+</div>
+</body>
+</html>
